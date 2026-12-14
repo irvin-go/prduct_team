@@ -491,8 +491,8 @@
       <div class="coverage-grid">
         <div class="coverage-item">
           <span class="label">Student fields</span>
-          <span class="count">22</span>
-          <span class="detail">Names, DOB, gender, contact, ethnicity, religion, languages, nationality, UPN</span>
+          <span class="count">24</span>
+          <span class="detail">Names, DOB, gender, contact, ethnicity, religion, languages, nationality, UPN, entry details</span>
         </div>
         <div class="coverage-item">
           <span class="label">Contact / parent fields</span>
@@ -572,9 +572,17 @@
             <tr><td>Preferred Name</td><td><code>preferredName</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
             <tr><td>Boarder Status</td><td><code>boardingStatus</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
             <tr><td>Enquiry Date</td><td><code>enquiryDate</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
+            <tr><td>Entry Year Group</td><td><code>enrolmentSchoolYearGroup</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
+            <tr><td>Entry School Year</td><td><code>enrolmentSchoolYear</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
+            <tr><td>Entry Term</td><td><code>enrolmentSchoolTerm</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
+            <tr><td>Entry Form</td><td><code>enrolmentSchoolForm</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
             <tr><td>Admission Status</td><td><code>admissionStatus</code></td><td><span class="dir-tag dir-export">A+ → iSAMS</span></td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="note">
+        <p>Entry year group, school year, term and form, and admission status: at export, staff choose one value for each from your iSAMS lists, and Admissions+ sends it to every applicant in that export. Year group is required.</p>
+        <p>Student email: Admissions+ sends it to pupil records. For applicants, the parent emails go to iSAMS with the contacts (Section 2).</p>
       </div>
         </div>
       </details>
@@ -853,7 +861,7 @@
         <li><strong>API Client Secret</strong> — your iSAMS API application secret</li>
         <li><strong>School ID</strong> — your iSAMS school identifier (the subdomain part of your iSAMS URL, e.g. <code>yourschool</code> from <code>yourschool.isams.cloud</code>)</li>
         <li><strong>Active API subscription</strong> — your iSAMS account must have an active API Services Manager subscription</li>
-        <li><strong>API permissions</strong>: to send the data in Section 9, give the API application access to the iSAMS Medical Centre, document, passport and visa areas. Admissions+ checks these permissions when you validate your credentials.</li>
+        <li><strong>API permissions</strong>: give the API application Add and Modify permission on Contacts. Without Modify, Admissions+ can create new contacts but cannot update existing ones. To send the data in Section 9, also give it access to the iSAMS Medical Centre, document, passport and visa areas. Admissions+ checks the Section 9 permissions when you validate your credentials.</li>
       </ul>
 
       <h3>Hosting variants supported</h3>
